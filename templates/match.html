@@ -1,0 +1,25 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% include 'navbar.html' %}
+
+<div class="container">
+    <h2>Matching Items</h2>
+
+    {% if matches %}
+    <table>
+        <tr>
+            <th>Lost Item</th>
+            <th>Found Item</th>
+            <th>Category</th>
+        </tr>
+        {% for m in matches %}
+        <tr>
+            <td>{{ m[0] }}</td>
+            <td>{{ m[1] }}</td>
+            <td>{{ m[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No matches found</p>
+    {% endif %}
+</div>

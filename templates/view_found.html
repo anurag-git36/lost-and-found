@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% include 'navbar.html' %}
+
+<div class="container">
+    <h2>Found Items</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Description</th>
+            {% if session.role == "admin" %}
+                <th>Action</th>
+            {% endif %}
+        </tr>
+
+        {% for item in items %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.description }}</td>
+            {% if session.role == "admin" %}
+                <td><a href="/delete_found/{{ item.id }}">Delete</a></td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </table>
+</div>

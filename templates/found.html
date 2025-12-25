@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% include 'navbar.html' %}
+
+<div class="container">
+    <h2>Add Found Item</h2>
+
+    <form method="post">
+        <input name="item_name" placeholder="Item name" required>
+        <input name="category" placeholder="Category" required>
+        <input name="description" placeholder="Description" required>
+        <button type="submit">Add Found Item</button>
+    </form>
+</div>
